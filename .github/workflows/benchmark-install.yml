@@ -292,7 +292,7 @@ jobs:
         with:
           name: install-${{ matrix.platform }}-${{ github.run_id }}
           path: install-results/
-          retention-days: 30
+          retention-days: 7
 
   summarize:
     name: Install results
@@ -332,5 +332,5 @@ jobs:
         with:
           name: install-summary-${{ github.run_id }}
           path: install-summary.md
-          retention-days: 30
+          retention-days: 7
           overwrite: true

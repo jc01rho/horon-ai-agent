@@ -878,7 +878,7 @@ jobs:
         with:
           name: benchmark-${{ inputs.os }}-${{ github.run_id }}
           path: bench-results/
-          retention-days: 30
+          retention-days: 7
 
       - name: Fail when a part did not succeed
         # Same workflow result as the single-job layout: an OS with a failed or

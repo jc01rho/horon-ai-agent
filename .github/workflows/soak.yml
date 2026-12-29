@@ -145,7 +145,7 @@ jobs:
           # The report is the point of the run: keep it even when the run failed,
           # which is exactly when the retention numbers matter.
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
 
       - name: Report retention to the tracking issue
         # Opens one issue the first time a scheduled run fails, and comments on

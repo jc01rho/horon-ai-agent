@@ -266,3 +266,4 @@ jobs:
             published/members.txt
             repaired/*.tar.gz
           if-no-files-found: warn
+          retention-days: 7
