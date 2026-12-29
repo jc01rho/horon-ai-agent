@@ -384,12 +384,14 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: dist/${{ matrix.artifact }}.tar.gz
+          retention-days: 7
 
       - name: Upload TUI artifact
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.tui_artifact }}
           path: dist/${{ matrix.tui_artifact }}.tar.gz
+          retention-days: 7
 
       # Attach this platform's asset to the draft release. It remains hidden
       # until the final job verifies the complete release set.
@@ -505,6 +507,7 @@ jobs:
           path: |
             dist/horon-agent-windows-x86_64.exe
             dist/horon-tui-windows-x86_64.exe
+          retention-days: 7
 
       # These debug-harness tests provide extra signal, but they must not block
       # publishing a release binary that already built, launched, and passed the
@@ -610,6 +613,7 @@ jobs:
           path: |
             dist/horon-agent-windows-aarch64.exe
             dist/horon-tui-windows-aarch64.exe
+          retention-days: 7
 
   publish-windows:
     name: Sign and publish Windows assets
@@ -787,6 +791,7 @@ jobs:
           path: |
             dist/horon-agent-windows-x86_64.exe
             dist/horon-agent-windows-x86_64.tar.gz
+          retention-days: 7
 
       - name: Upload final Windows TUI artifacts
         uses: actions/upload-artifact@v7
@@ -795,6 +800,7 @@ jobs:
           path: |
             dist/horon-tui-windows-x86_64.exe
             dist/horon-tui-windows-x86_64.tar.gz
+          retention-days: 7
 
       - name: Upload final Windows ARM64 artifacts
         if: steps.package.outputs.arm64 == 'true'
@@ -804,6 +810,7 @@ jobs:
           path: |
             dist/horon-agent-windows-aarch64.exe
             dist/horon-agent-windows-aarch64.tar.gz
+          retention-days: 7
 
       - name: Upload final Windows ARM64 TUI artifacts
         if: steps.package.outputs.arm64 == 'true'
@@ -813,6 +820,7 @@ jobs:
           path: |
             dist/horon-tui-windows-aarch64.exe
             dist/horon-tui-windows-aarch64.tar.gz
+          retention-days: 7
 
       - name: Publish Windows assets to release
         if: ${{ inputs.package_only != true }}
@@ -956,6 +964,7 @@ jobs:
         with:
           name: horon-agent-freebsd-x86_64
           path: dist/horon-agent-freebsd-x86_64.tar.gz
+          retention-days: 7
 
       - name: Publish asset to release
         if: ${{ inputs.package_only != true }}

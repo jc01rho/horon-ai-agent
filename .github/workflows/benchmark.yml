@@ -322,7 +322,7 @@ jobs:
         with:
           name: jcode-release-${{ github.run_id }}
           path: jcode-release.json
-          retention-days: 30
+          retention-days: 7
 
       - name: Resolve live npm dist-tags.latest competitor versions
         id: npm
@@ -352,7 +352,7 @@ jobs:
         with:
           name: npm-competitors-${{ github.run_id }}
           path: npm-competitors.json
-          retention-days: 30
+          retention-days: 7
 
   benchmark:
     name: Benchmark (${{ matrix.os }})

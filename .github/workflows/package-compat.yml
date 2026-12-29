@@ -439,6 +439,7 @@ jobs:
           # upload, and that failure is already reported; a missing file here is
           # not a second warning.
           if-no-files-found: ignore
+          retention-days: 7
 
   support-matrix:
     name: Package support matrix
@@ -492,3 +493,4 @@ jobs:
           name: package-support-matrix
           path: ${{ runner.temp }}/package-support-matrix.md
           if-no-files-found: ignore
+          retention-days: 7

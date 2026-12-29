@@ -153,6 +153,7 @@ jobs:
           name: windows-smoke-e2e-diagnostics-x64
           path: ${{ runner.temp }}/horon-agent-windows-e2e-logs
           if-no-files-found: ignore
+          retention-days: 7
 
       - name: Verify built binary launches
         shell: pwsh
